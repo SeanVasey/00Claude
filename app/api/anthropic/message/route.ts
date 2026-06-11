@@ -1,5 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
 
+// Only forward known-good model IDs upstream — never a caller-supplied string.
+const DEFAULT_MODEL = "claude-opus-4-8";
+const ALLOWED_MODELS = new Set([
+  "claude-opus-4-8",
+  "claude-sonnet-4-6",
+  "claude-haiku-4-5",
+]);
+
+const MAX_PROMPT_CHARS = 8_000;
+
+// Best-effort fixed-window rate limit. In-memory state is per serverless
+// instance, so this is a cost guard, not a hard security boundary — pair it
+// with platform-level protection (Vercel WAF / firewall rules) in production.
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 10;
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now >= bucket.resetAt) {
+    // Prune expired buckets opportunistically to bound memory.
+    if (rateBuckets.size > 1_000) {
+      for (const [key, b] of rateBuckets) {
+        if (now >= b.resetAt) rateBuckets.delete(key);
+      }
+    }
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_LIMIT_MAX_REQUESTS;
+}
+
 const SYSTEM_PROMPTS: Record<string, string> = {
   agent:
     'You are an expert at creating AGENTS.md agent configuration documents for use with Claude Code and other AI coding assistants. Generate well-structured markdown documents with clear sections, practical examples, and production-ready content. Use ## and ### headers, code blocks with language tags, checklists where appropriate, and concise but thorough documentation.',
@@ -21,12 +55,28 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": "60" } }
+    );
+  }
+
   try {
     const { prompt, docType, model } = await request.json();
 
     if (!prompt || typeof prompt !== "string") {
       return NextResponse.json(
         { error: "prompt is required" },
+        { status: 400 }
+      );
+    }
+
+    if (prompt.length > MAX_PROMPT_CHARS) {
+      return NextResponse.json(
+        { error: `prompt exceeds ${MAX_PROMPT_CHARS} characters` },
         { status: 400 }
       );
     }
@@ -42,7 +92,7 @@ export async function POST(request: NextRequest) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: model || "claude-sonnet-4-20250514",
+        model: ALLOWED_MODELS.has(model) ? model : DEFAULT_MODEL,
         max_tokens: 4096,
         system: systemPrompt,
         messages: [{ role: "user", content: prompt }],

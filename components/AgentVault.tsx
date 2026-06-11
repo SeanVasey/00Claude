@@ -608,7 +608,7 @@ export default function AgentVault() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#F25A38]/10 rounded-full blur-[60px] md:blur-[150px] pointer-events-none mix-blend-screen" />
 
         {/* Header — z-30 to stay above hero z-10 */}
-        <header className="relative z-30 flex justify-between items-center p-6 lg:px-12 lg:py-8 w-full max-w-7xl mx-auto">
+        <header className="pt-safe px-safe relative z-30 flex justify-between items-center p-6 lg:px-12 lg:py-8 w-full max-w-7xl mx-auto">
           <div className="font-bebas text-2xl lg:text-3xl tracking-widest flex items-center gap-2">
             <BrandLogo className="w-8 h-8 drop-shadow-[0_0_12px_rgba(69,76,252,0.55)] drop-shadow-[0_0_10px_rgba(242,90,56,0.5)]" />
             <span className="mt-1"><span className="text-white">00</span><span className="text-[#F25A38]">CLAUDE</span></span>
@@ -619,7 +619,7 @@ export default function AgentVault() {
         </header>
 
         {/* Hero Content — z-10, below header */}
-        <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
+        <main className="px-safe relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
           <h1 className="font-bebas text-[4.5rem] leading-[0.9] md:text-[7rem] lg:text-[8.5rem] tracking-tight mb-6 pointer-events-none min-h-[4lh]">
             {typing.lines.map((line, i) => (
               <span
@@ -706,7 +706,7 @@ export default function AgentVault() {
             </a>
           </div>
           <div className="footer-suite-tag">A VASEY/AI Production</div>
-          <div className="footer-app-tag">00CLAUDE v0.4.0 &middot; The Not-so Secret Agent</div>
+          <div className="footer-app-tag">00CLAUDE v0.5.1 &middot; The Not-so Secret Agent</div>
           <div className="footer-copyright">
             &copy; 2026 <a href="https://vaseymultimedia.com" target="_blank" rel="noopener noreferrer">VASEY Multimedia</a>. All rights reserved.<br/>
             Designed &amp; engineered by <a href="https://vasey.ai" target="_blank" rel="noopener noreferrer">VASEY/AI</a>
@@ -729,7 +729,7 @@ export default function AgentVault() {
       <div className="absolute top-0 left-[-10%] w-[50%] h-[50%] bg-indigo-600/10 rounded-full blur-[60px] md:blur-[150px] pointer-events-none" />
 
       {/* Toasts */}
-      <div className="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none">
+      <div className="fixed top-[max(1rem,var(--safe-top))] right-[max(1rem,var(--safe-right))] z-[100] flex flex-col gap-2 pointer-events-none">
         {toasts.map((t) => (
           <div
             key={t.id}
@@ -763,7 +763,7 @@ export default function AgentVault() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 glass-panel border-r border-indigo-500/10 transform transition-transform duration-300 ease-in-out flex flex-col lg:relative lg:translate-x-0 ${
+        className={`pt-safe pb-safe pl-safe fixed inset-y-0 left-0 z-50 w-72 glass-panel border-r border-indigo-500/10 transform transition-transform duration-300 ease-in-out flex flex-col lg:relative lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -865,9 +865,9 @@ export default function AgentVault() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-w-0 relative z-10 h-[100dvh]">
+      <main className="pl-safe pr-safe flex-1 flex flex-col min-w-0 relative z-10 h-[100dvh]">
         {/* Header Bar */}
-        <header className="h-16 glass-panel border-b border-indigo-500/10 flex items-center justify-between px-4 lg:px-8 shrink-0 z-30">
+        <header className="pt-safe min-h-16 glass-panel border-b border-indigo-500/10 flex items-center justify-between px-4 lg:px-8 shrink-0 z-30">
           <div className="flex items-center gap-4 flex-1">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -925,7 +925,7 @@ export default function AgentVault() {
         </header>
 
         {/* Dynamic Views */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
+        <div className="pb-safe flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth">
           {/* --- DASHBOARD VIEW --- */}
           {view === "dashboard" && (
             <div className="max-w-6xl mx-auto p-4 md:p-8 lg:p-12 pb-20">
