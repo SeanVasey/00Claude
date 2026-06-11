@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-06-11
+
+### Added
+
+- **iOS safe-area support** — `viewport-fit=cover` plus
+  `env(safe-area-inset-*)` padding utilities (`.pt-safe`, `.pb-safe`,
+  `.pl-safe`, `.pr-safe`, `.px-safe`) applied to the landing header/hero,
+  app sidebar, header bar, toast stack, scroll content, and footer so the
+  UI clears the notch/Dynamic Island and home indicator when installed as
+  a PWA with the `black-translucent` status bar.
+- API proxy hardening: per-IP best-effort rate limiting (10 req/min),
+  8,000-character prompt cap, and a model allow-list so caller-supplied
+  model IDs are never forwarded upstream unvalidated.
+
+### Changed
+
+- Default Claude model for the AI Forge proxy updated from the deprecated
+  `claude-sonnet-4-20250514` (retires 2026-06-15) to `claude-opus-4-8`.
+- Footer version string synced with `package.json` (was stale at v0.4.0).
+- Dependencies refreshed in-range (Next.js 16.2.9, Tailwind CSS 4.3.0,
+  eslint-config-next 16.2.9, type packages).
+
 ## [0.5.0] - 2026-05-24
 
 ### Added
