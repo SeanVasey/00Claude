@@ -35,6 +35,9 @@ export const viewport: Viewport = {
   themeColor: "#2A2A2F",
   width: "device-width",
   initialScale: 1,
+  // Required for env(safe-area-inset-*) to be non-zero on notched iOS devices,
+  // especially in standalone PWA mode with the black-translucent status bar.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

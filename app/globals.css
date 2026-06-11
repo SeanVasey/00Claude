@@ -5,6 +5,12 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
+  /* iOS safe areas — non-zero only on notched devices with viewport-fit=cover */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
   --brand-red: #F25A38;
   --brand-blue: #6366f1;
   --border-subtle: rgba(140, 160, 255, 0.08);
@@ -28,6 +34,15 @@ body {
 
 .font-bebas { font-family: 'Bebas Neue', sans-serif; }
 .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ═══ iOS Safe Areas ═══ */
+/* Additive padding utilities — safe to combine with Tailwind padding classes
+   because they only extend the element by the inset (0px off-device). */
+.pt-safe { padding-top: var(--safe-top); }
+.pb-safe { padding-bottom: var(--safe-bottom); }
+.pl-safe { padding-left: var(--safe-left); }
+.pr-safe { padding-right: var(--safe-right); }
+.px-safe { padding-left: var(--safe-left); padding-right: var(--safe-right); }
 
 /* ═══ Scrollbars ═══ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -73,6 +88,8 @@ body {
 .app-footer {
   margin-top: 56px;
   padding-top: 32px;
+  /* Keep footer content above the iOS home indicator in standalone mode */
+  padding-bottom: var(--safe-bottom);
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   animation: fadeInUp 0.8s ease-out 0.8s both;

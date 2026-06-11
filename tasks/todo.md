@@ -1,6 +1,23 @@
 # Task Plan
 
-## Current Session — 2026-05-24: Canonical CLAUDE.md + Agent/Skills Platform
+## Current Session — 2026-06-11: Repo Maintenance + iOS Safe Areas (v0.5.1)
+
+### Completed
+
+- [x] Audit `CLAUDE.md` against the canonical version — already in sync (PR #16); no changes needed
+- [x] Add iOS safe-area support: `viewport-fit=cover` + `env(safe-area-inset-*)` utilities applied across landing page and app shell
+- [x] Harden `/api/anthropic/message`: model allow-list, 8K prompt cap, per-IP rate limiting
+- [x] Replace deprecated default model `claude-sonnet-4-20250514` (retires 2026-06-15) with `claude-opus-4-8`
+- [x] Sync footer version string with `package.json` (0.4.0 → 0.5.1)
+- [x] Refresh dependencies in-range (Next.js 16.2.9, Tailwind CSS 4.3.0)
+- [x] Verify: lint, typecheck, lint:md, smoke, build (Vercel + GitHub Pages export), `npm audit --audit-level=high`
+
+### Deferred
+
+- [ ] `npm audit` reports 2 moderate advisories from `postcss` bundled inside `next` (GHSA-qx2v-qp2m-jg93). No fix within the Next 16.x line yet; CI gates on high/critical so builds stay green. Re-check on the next Next.js release.
+- [ ] In-memory rate limiting is per-serverless-instance (best-effort). Consider Vercel WAF rules or a shared store (e.g. Upstash) if the AI Forge endpoint sees real traffic.
+
+## Previous Session — 2026-05-24: Canonical CLAUDE.md + Agent/Skills Platform
 
 ### Completed
 
