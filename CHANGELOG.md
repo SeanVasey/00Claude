@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Mobile safe-area regressions** — the unlayered `.pt-safe`/`.px-safe`
+  helpers were overriding (not extending) Tailwind padding on the landing
+  header, hero, and footer, collapsing those edges to the bare inset (0px
+  on non-notched devices). Insets are now composed with the design padding
+  via `calc()` (e.g. `pt-[calc(1.5rem+var(--safe-top))]`), and the helper
+  docs in `globals.css` warn against same-side combinations.
+- `theme-color` (viewport meta + `manifest.json`) corrected from the
+  off-palette `#2A2A2F` to `#1d1a2f`, the top stop of the app-shell radial
+  gradient, so the status-bar region matches the page background in
+  installed-PWA mode and Safari tab tinting.
+
 ## [0.5.1] - 2026-06-11
 
 ### Added

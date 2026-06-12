@@ -36,8 +36,11 @@ body {
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 /* ═══ iOS Safe Areas ═══ */
-/* Additive padding utilities — safe to combine with Tailwind padding classes
-   because they only extend the element by the inset (0px off-device). */
+/* Inset-only padding utilities. These are unlayered, so they take cascade
+   priority over Tailwind's layered utilities — never combine one with a
+   Tailwind padding class for the same side (it would be replaced, not
+   extended). Where design padding and an inset must coexist, compose them
+   inline instead: e.g. pt-[calc(1.5rem+var(--safe-top))]. */
 .pt-safe { padding-top: var(--safe-top); }
 .pb-safe { padding-bottom: var(--safe-bottom); }
 .pl-safe { padding-left: var(--safe-left); }
@@ -88,8 +91,8 @@ body {
 .app-footer {
   margin-top: 56px;
   padding-top: 32px;
-  /* Keep footer content above the iOS home indicator in standalone mode */
-  padding-bottom: var(--safe-bottom);
+  /* 2rem design padding + iOS home-indicator inset in standalone mode */
+  padding-bottom: calc(2rem + var(--safe-bottom));
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   animation: fadeInUp 0.8s ease-out 0.8s both;

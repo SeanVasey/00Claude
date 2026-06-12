@@ -608,7 +608,7 @@ export default function AgentVault() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#F25A38]/10 rounded-full blur-[60px] md:blur-[150px] pointer-events-none mix-blend-screen" />
 
         {/* Header — z-30 to stay above hero z-10 */}
-        <header className="pt-safe px-safe relative z-30 flex justify-between items-center p-6 lg:px-12 lg:py-8 w-full max-w-7xl mx-auto">
+        <header className="relative z-30 flex justify-between items-center p-6 pt-[calc(1.5rem+var(--safe-top))] pl-[calc(1.5rem+var(--safe-left))] pr-[calc(1.5rem+var(--safe-right))] lg:py-8 lg:pt-[calc(2rem+var(--safe-top))] lg:pl-[calc(3rem+var(--safe-left))] lg:pr-[calc(3rem+var(--safe-right))] w-full max-w-7xl mx-auto">
           <div className="font-bebas text-2xl lg:text-3xl tracking-widest flex items-center gap-2">
             <BrandLogo className="w-8 h-8 drop-shadow-[0_0_12px_rgba(69,76,252,0.55)] drop-shadow-[0_0_10px_rgba(242,90,56,0.5)]" />
             <span className="mt-1"><span className="text-white">00</span><span className="text-[#F25A38]">CLAUDE</span></span>
@@ -619,7 +619,7 @@ export default function AgentVault() {
         </header>
 
         {/* Hero Content — z-10, below header */}
-        <main className="px-safe relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
+        <main className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pl-[calc(1.5rem+var(--safe-left))] pr-[calc(1.5rem+var(--safe-right))]">
           <h1 className="font-bebas text-[4.5rem] leading-[0.9] md:text-[7rem] lg:text-[8.5rem] tracking-tight mb-6 pointer-events-none min-h-[4lh]">
             {typing.lines.map((line, i) => (
               <span
@@ -684,7 +684,7 @@ export default function AgentVault() {
         </main>
 
         {/* ═══ VASEY/AI Branded Footer ═══ */}
-        <footer className="app-footer relative z-20 px-6 pb-8">
+        <footer className="app-footer relative z-20 px-6">
           <div className="footer-divider"></div>
           <div className="footer-brand-row">
             {/* Vasey Multimedia — VM Monogram */}

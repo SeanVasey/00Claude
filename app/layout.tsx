@@ -32,7 +32,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2A2A2F",
+  // Top stop of the app-shell radial gradient (rootBgClasses in
+  // AgentVault.tsx) so the status-bar region blends with the page.
+  themeColor: "#1d1a2f",
   width: "device-width",
   initialScale: 1,
   // Required for env(safe-area-inset-*) to be non-zero on notched iOS devices,
