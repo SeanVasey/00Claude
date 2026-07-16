@@ -45,8 +45,10 @@
   typecheck, and testing.
 - `scripts/smoke-check.sh`: verifies required baseline files and validates
   that the `SKILLS.md` registry stays in sync with `.claude/skills/`.
-- `scripts/generate-icons.py`: rasterizes the master SVG to the full PWA
-  icon suite (transparent backgrounds preserved).
+- `scripts/generate-icons.mjs`: derives the transparent + maskable icon
+  variants from the master SVG and rasterizes the full favicon / PWA /
+  Apple-touch suite with sharp (alpha preserved; nothing composited onto a
+  solid color).
 
 ## Platform Configuration
 
@@ -72,8 +74,14 @@
 
 - `public/manifest.json`: PWA web manifest with maskable + any icon entries.
 - `public/favicon.ico`: site favicon (also at `app/favicon.ico`).
-- `public/icons/`: full PWA icon suite generated from
-  `00Claude-refined.svg` — 1024, 512, 384, 192, 144, 96, apple-touch
-  (180/167/152/120), favicon-16/32, and the canonical SVG.
+- `00claude-icon-ios.svg`: master app icon (styled dark rounded-rect body,
+  brand mark, glow) — source of truth for the iOS Home Screen and the whole
+  icon suite. `00claude-icon.svg` (transparent mark) is a generated derivative.
+- `public/icons/`: full icon suite generated from the master SVG —
+  `00claude-icon-ios.svg` (styled master, drives apple-touch), `00claude-icon.svg`
+  (transparent, drives favicon / PWA "any" / in-app logo), `00claude-icon-maskable.svg`
+  (full-bleed, drives PWA maskable); rasters icon-1024/512/384/192/144/96,
+  apple-touch (180/167/152/120), icon-192/512-maskable, favicon-16/32, and
+  favicon.ico (16/32/48).
 - `public/*.svg`: framework default SVG icons (file, globe, next, vercel,
   window).
