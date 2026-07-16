@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/icon-512.png" alt="00CLAUDE app icon" width="128" height="128" />
+  <img src="public/icons/icon-512-maskable.png" alt="00CLAUDE app icon — a hatted secret-agent mark on a dark gradient" width="128" height="128" />
 </p>
 
 <h1 align="center">00CLAUDE — The Not-so Secret Agent</h1>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icons/00Claude-refined.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icons/00claude-icon.svg", type: "image/svg+xml", sizes: "any" },
       { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
       { url: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" },
       { url: "/icons/favicon-16.png", type: "image/png", sizes: "16x16" },

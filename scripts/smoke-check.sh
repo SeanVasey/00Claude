@@ -60,4 +60,33 @@ if (( missing != 0 )); then
   exit 1
 fi
 
+# Icon suite: master SVG + generated derivatives must be present so the favicon,
+# PWA install, and iOS Home Screen render. Regenerate with `npm run icons`.
+required_icons=(
+  "00claude-icon-ios.svg"
+  "public/icons/00claude-icon-ios.svg"
+  "public/icons/00claude-icon.svg"
+  "public/icons/00claude-icon-maskable.svg"
+  "public/icons/icon-512.png"
+  "public/icons/icon-192.png"
+  "public/icons/icon-192-maskable.png"
+  "public/icons/icon-512-maskable.png"
+  "public/icons/apple-touch-icon.png"
+  "public/icons/apple-touch-icon-180.png"
+  "public/icons/favicon-32.png"
+  "public/icons/favicon-16.png"
+  "public/icons/favicon.ico"
+  "public/favicon.ico"
+)
+for file in "${required_icons[@]}"; do
+  if [[ ! -f "$file" ]]; then
+    echo "Missing required icon asset: $file"
+    missing=1
+  fi
+done
+
+if (( missing != 0 )); then
+  exit 1
+fi
+
 echo "All required baseline files are present and skill registry is in sync."

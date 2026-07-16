@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **New brand app icon** — adopted `00claude-icon-ios.svg` (the styled
+  "secret agent" mark on a dark rounded-rect body) as the master icon and
+  source of truth. Apple-touch icons are rasterized from it verbatim so the
+  iOS Home Screen shows the designed app icon. A transparent-background
+  derivative (`00claude-icon.svg`) now drives the browser favicon, the PWA
+  `any` icons, and the in-app `BrandLogo`, and a full-bleed derivative
+  (`00claude-icon-maskable.svg`) drives dedicated PWA `maskable` icons
+  (`icon-192-maskable.png`, `icon-512-maskable.png`) so launcher masks always
+  clip into opaque artwork. The whole favicon / PWA / Apple-touch suite plus a
+  multi-size `favicon.ico` was regenerated from the master.
+
+### Changed — tooling
+
+- Replaced the PIL-based `scripts/generate-icons.py` with
+  `scripts/generate-icons.mjs` (`npm run icons`), which derives the
+  transparent and maskable variants from the master SVG and rasterizes the
+  full suite with sharp — preserving alpha end-to-end (no solid-color
+  compositing). The smoke check now verifies the icon suite is present.
+
 ### Fixed
 
 - **Mobile safe-area regressions** — the unlayered `.pt-safe`/`.px-safe`

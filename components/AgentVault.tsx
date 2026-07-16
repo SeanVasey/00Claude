@@ -19,7 +19,7 @@ function BrandLogo({ className = "w-8 h-8" }: { className?: string }) {
   return (
     <span className={`inline-flex shrink-0 ${className}`}>
       <Image
-        src="/icons/00Claude-refined.svg"
+        src="/icons/00claude-icon.svg"
         alt="00CLAUDE"
         className="w-full h-full"
         width={32}
