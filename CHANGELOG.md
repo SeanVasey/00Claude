@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Refreshed iOS app icon** — regenerated the Apple-touch suite from the
+  updated `00claude-icon-ios.svg` master, which now paints a full-bleed
+  opaque orange border plate edge-to-edge (iOS applies its own squircle
+  mask, so light/dark mode never shows through) and replaces the outer glow
+  with an inner glow. The transparent `00claude-icon.svg` favicon / PWA /
+  in-app logo variant is unchanged (mark only, transparent background), and
+  `public/icons/00claude-icon-ios.svg` was re-synced to the new master.
 - **New brand app icon** — adopted `00claude-icon-ios.svg` (the styled
   "secret agent" mark on a dark rounded-rect body) as the master icon and
   source of truth. Apple-touch icons are rasterized from it verbatim so the
