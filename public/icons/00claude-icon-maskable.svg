@@ -17,7 +17,12 @@
   <clipPath id="bodyClip">
     <rect x="22" y="22" width="980" height="980" rx="212" ry="212"/>
   </clipPath>
-<linearGradient id="fb_border" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f27c31"/><stop offset=".45" stop-color="#f0670f"/><stop offset="1" stop-color="#b64e0b"/></linearGradient></defs>
+  <linearGradient id="fb_border" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#f27c31"/>
+    <stop offset=".45" stop-color="#f0670f"/>
+    <stop offset="1" stop-color="#b64e0b"/>
+  </linearGradient>
+</defs>
 <rect x="0" y="0" width="1024" height="1024" fill="url(#bodyGrad)"/>
 <rect x="0" y="0" width="1024" height="1024" fill="url(#sheen)"/>
 <g transform="translate(-42.957,-42.415) scale(2.05540)">
