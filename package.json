@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
-    "next": "^16.2.6",
+    "next": "^16.3.3",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
@@ -27,8 +27,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.2.6",
-    "markdownlint-cli2": "^0.21.0",
-    "sharp": "^0.34.5",
+    "markdownlint-cli2": "^0.23.2",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
