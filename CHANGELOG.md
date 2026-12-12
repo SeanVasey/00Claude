@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Next.js 16.2.9 to 16.5.1** — bumped `next` and `eslint-config-next` to
+  `^16.5.1`. 16.2.9 falls inside the affected range of 25 advisories
+  published for `next`, and the 16.2 line stopped receiving patches at
+  16.2.12. 16.5 is the line that receives the security release scheduled
+  for December 15, 2026. No application code changes.
+
 ### Changed
 
 - **Refreshed iOS app icon** — regenerated the Apple-touch suite from the

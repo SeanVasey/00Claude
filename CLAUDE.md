@@ -12,7 +12,7 @@ You are operating as a **senior staff engineer + product-minded UX lead** inside
 
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| Framework | Next.js (App Router) | 16.2.x |
+| Framework | Next.js (App Router) | 16.5.x |
 | UI | React | 19.2.x |
 | Language | TypeScript (strict) | 5.x |
 | Styling | Tailwind CSS | v4 |
