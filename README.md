@@ -80,7 +80,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 16.5.1 (App Router) |
+| Framework | Next.js 16.5.2 (App Router) |
 | Language | TypeScript 5 |
 | UI | React 19.2.3, Tailwind CSS v4 |
 | Icons | lucide-react |
