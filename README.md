@@ -13,7 +13,7 @@
   <a href="https://github.com/SeanVasey/00Claude/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SeanVasey/00Claude/ci.yml?branch=main&label=CI&logo=github" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/version-0.5.0-blue?logo=semantic-release" alt="Version 0.5.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-green" alt="Apache 2.0 License" /></a>
-  <img src="https://img.shields.io/badge/Next.js-16.2-black?logo=next.js" alt="Next.js 16.2" />
+  <img src="https://img.shields.io/badge/Next.js-16.5-black?logo=next.js" alt="Next.js 16.5" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
@@ -80,7 +80,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | Next.js 16.2.6 (App Router) |
+| Framework | Next.js 16.5.1 (App Router) |
 | Language | TypeScript 5 |
 | UI | React 19.2.3, Tailwind CSS v4 |
 | Icons | lucide-react |
