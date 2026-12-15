@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Next.js 16.5.1 to 16.5.2** — bumped `next` and `eslint-config-next` to
+  `^16.5.2`, the December 15, 2026 Next.js security release for the 16.5
+  line (eight advisories, six high, two medium). No application code changes.
 - **Next.js 16.2.9 to 16.5.1** — bumped `next` and `eslint-config-next` to
   `^16.5.1`. 16.2.9 falls inside the affected range of 25 advisories
   published for `next`, and the 16.2 line stopped receiving patches at
