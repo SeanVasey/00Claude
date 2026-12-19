@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Dependency audit fixes** — clears the CI `npm audit --audit-level=high`
+  step, which had failed on `main` since before the December 2026 Next.js
+  upgrades. `sharp` (dev, icon generator only) moves from `^0.34.5` to
+  `^0.35.6`, the version Next.js 16.5 already uses, for the libvips,
+  libheif and librsvg advisories. New `overrides` lift `js-yaml` to
+  `^4.3.2` and `markdown-it` to `^14.3.3` inside `markdownlint-cli2`, which
+  pins vulnerable exact versions; upgrading `markdownlint-cli2` itself
+  would require Node 22, which CI does not run yet. In-range lockfile
+  updates cover `cross-spawn`, `brace-expansion`, `browserslist`,
+  `linkify-it`, `minimatch`, `semver`, `source-map-js`, `zod` and
+  `typescript-eslint`. One low-severity KaTeX advisory remains via
+  `markdownlint` (dev only, below the CI threshold; no fixed version in
+  range). No application code changes.
 - **Next.js 16.5.1 to 16.5.2** — bumped `next` and `eslint-config-next` to
   `^16.5.2`, the December 15, 2026 Next.js security release for the 16.5
   line (eight advisories, six high, two medium). No application code changes.

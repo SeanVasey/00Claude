@@ -2,7 +2,7 @@
   "name": "00claude",
   "version": "0.5.1",
   "private": true,
-  "description": "The Not-so Secret Agent — A library and IDE for Agent Skills, AGENTS.md, and CLAUDE.md.",
+  "description": "The Not-so Secret Agent \u2014 A library and IDE for Agent Skills, AGENTS.md, and CLAUDE.md.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -28,8 +28,12 @@
     "eslint": "^9",
     "eslint-config-next": "^16.5.2",
     "markdownlint-cli2": "^0.21.0",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.3.3"
   }
 }
